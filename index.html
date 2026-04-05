@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal finance overview: balances, trends, transactions, exports, and a viewer/admin demo — runs entirely in the browser."
+    />
+    <title>Finance Dashboard</title>
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem('finance-dashboard:theme')
+          var darkMq = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var resolved = 'light'
+          if (p === 'dark') resolved = 'dark'
+          else if (p === 'light') resolved = 'light'
+          else resolved = darkMq ? 'dark' : 'light'
+          document.documentElement.dataset.theme = resolved
+          document.documentElement.style.colorScheme = resolved
+        } catch (_) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
